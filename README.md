@@ -1,6 +1,6 @@
 # Orquestación de un registro de calificaciones con Kubernetes
 
-**ligrancoinformatica · Kubernetes y blockchain**
+**ligrancoinformatica - Kubernetes y blockchain - Estudiante: Héctor Machado - UTPL**
 
 La aplicación permite registrar y corregir una calificación. Tres réplicas de una API consultan el mismo contrato en un nodo Ethereum local de laboratorio. Cada respuesta identifica el pod, la dirección del contrato, la versión y la huella del registro.
 
