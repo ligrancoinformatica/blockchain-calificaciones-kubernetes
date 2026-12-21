@@ -1,0 +1,6 @@
+.bin/
+.local/
+node_modules/
+contrato.json
+*.zip
+.env
