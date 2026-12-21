@@ -4,8 +4,6 @@
 
 La aplicación permite registrar y corregir una calificación. Tres réplicas de una API consultan el mismo contrato en un nodo Ethereum local de laboratorio. Cada respuesta identifica el pod, la dirección del contrato, la versión y la huella del registro.
 
-![Arquitectura del laboratorio](docs/arquitectura.png)
-
 ## Preparación
 
 Se necesita un entorno Linux con Bash, Docker en funcionamiento y permiso para crear un nodo kind, acceso a Internet, curl, Python 3, sha256sum y Git. Se recomienda un Codespace nuevo con plantilla Blank, 2 núcleos, 8 GB de memoria y varios GB libres. No se requiere publicar puertos, usar una billetera personal ni acceder al sistema del colegio.
