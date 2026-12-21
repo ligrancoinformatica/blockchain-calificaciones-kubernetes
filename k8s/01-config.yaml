@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: parametros
+  namespace: notas-utpl
+data:
+  NODO: http://cadena:8545
+  PERIODO: T1 - registro inicial

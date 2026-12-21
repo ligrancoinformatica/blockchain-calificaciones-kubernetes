@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: consultas
+  namespace: notas-utpl
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels:
+      app: consultas
+  template:
+    metadata:
+      labels:
+        app: consultas
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: api
+          image: notas-utpl:1.0
+          imagePullPolicy: Never
+          envFrom:
+            - configMapRef:
+                name: parametros
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet: {path: /salud, port: 8080}
+            periodSeconds: 5
+            timeoutSeconds: 5
+          resources:
+            requests: {cpu: 30m, memory: 48Mi}
+            limits: {cpu: 400m, memory: 192Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: consultas
+  namespace: notas-utpl
+spec:
+  type: ClusterIP
+  selector: {app: consultas}
+  ports:
+    - port: 80
+      targetPort: 8080

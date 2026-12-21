@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="760" viewBox="0 0 840 760">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path fill="#345571" d="M0,0 L7,3 L0,6Z"/></marker></defs>
+<style>text{font:20px "Liberation Sans";text-anchor:middle;fill:black} .b{font-weight:bold}.s{font-size:18px}rect{stroke:#527896;stroke-width:1.6;fill:#eaf2fa;rx:10px}.g{fill:#e2f4ed;stroke:#55887d}.y{fill:#fff4dc;stroke:#ba9755}.a{fill:none;stroke:#345571;stroke-width:2;marker-end:url(#arr)}</style>
+<rect x="2" y="2" width="836" height="756" style="fill:white;stroke:none"/>
+<rect x="253" y="8" width="334" height="65"/><text class="b" x="420" y="35">GitHub Codespaces</text><text x="420" y="59">Terminal con kubectl</text>
+<rect x="10" y="112" width="820" height="638" style="fill:#fcfdff;stroke:#8ba8c0"/>
+<text x="154" y="145" class="b">Clúster local kind</text><text x="154" y="171" class="s">Namespace notas-utpl</text>
+<path class="a" d="M420 73V139"/><text class="s" x="518" y="102">Consulta interna</text>
+<rect x="294" y="139" width="252" height="64"/><text class="b" x="420" y="165">Service consultas</text><text x="420" y="190">Puerto 80</text>
+<path class="a" d="M420 203V249"/>
+<rect x="216" y="249" width="408" height="120" style="fill:white;stroke:#55887d"/>
+<text x="420" y="277" class="b">Deployment consultas · 3 réplicas</text>
+<rect x="232" y="297" width="112" height="50" class="g"/><rect x="364" y="297" width="112" height="50" class="g"/><rect x="496" y="297" width="112" height="50" class="g"/>
+<text x="288" y="329">API 1</text><text x="420" y="329">API 2</text><text x="552" y="329">API 3</text>
+<rect x="26" y="263" width="152" height="92" class="y"/><text x="102" y="288" class="b">ConfigMap</text><text class="s" x="102" y="316">Periodo y URL</text><text class="s" x="102" y="339">del nodo</text>
+<path class="a" stroke-dasharray="5 3" d="M178 309H216"/>
+<path class="a" d="M420 369V417"/><text class="s" x="493" y="398">Lectura</text>
+<rect x="294" y="417" width="252" height="62"/><text x="420" y="444" class="b">Service cadena</text><text x="420" y="468">Puerto 8545</text>
+<path class="a" d="M420 479V523"/>
+<rect x="216" y="523" width="408" height="78" class="g"/><text class="b" x="420" y="553">Deployment cadena · 1 nodo</text><text x="420" y="581">Ganache y contrato RegistroNotas</text>
+<path class="a" d="M587 40H722V240"/><text class="b" x="722" y="267">Escritura</text><text class="s" x="722" y="295">kubectl exec</text><text class="s" x="722" y="322">Nota 8 → 9</text>
+<path class="a" d="M722 342V562H624"/>
+<path class="a" d="M420 601V648"/>
+<rect x="216" y="648" width="408" height="75" class="y"/><text x="420" y="678" class="b">PVC datos-cadena · 1 GiB</text><text x="420" y="704">Bloques y dirección del contrato</text>
+</svg>

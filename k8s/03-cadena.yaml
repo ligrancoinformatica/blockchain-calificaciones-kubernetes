@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cadena
+  namespace: notas-utpl
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: cadena
+  template:
+    metadata:
+      labels:
+        app: cadena
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: nodo
+          image: notas-utpl:1.0
+          imagePullPolicy: Never
+          command: ["node", "src/nodo.js"]
+          ports:
+            - containerPort: 8545
+          volumeMounts:
+            - name: datos
+              mountPath: /datos
+          readinessProbe:
+            httpGet: {path: /registro, port: 8545}
+            periodSeconds: 5
+            timeoutSeconds: 4
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "1", memory: 768Mi}
+      volumes:
+        - name: datos
+          persistentVolumeClaim:
+            claimName: datos-cadena
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cadena
+  namespace: notas-utpl
+spec:
+  selector: {app: cadena}
+  ports:
+    - port: 8545
+      targetPort: 8545
